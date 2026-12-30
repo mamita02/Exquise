@@ -45,13 +45,14 @@ h2{font-size:clamp(31px,4.3vw,56px);font-weight:600;line-height:1.1;letter-spaci
 .nav{position:sticky;top:0;z-index:9;background:#031a38f2;border-bottom:1px solid #e9bd5538}
 .nav .in{height:84px;display:flex;align-items:center;gap:30px}
 .marque{margin-right:auto;display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:800;font-size:18px;line-height:1.12;letter-spacing:.02em}.marque img{width:62px}
-.nav .l{text-decoration:none;font-size:15px}.nav .l:hover{color:var(--or)}.nav .btn{min-height:46px;padding:8px 24px;font-size:15px}
-@media(max-width:980px){.nav .l{display:none}}@media(max-width:480px){html{scroll-padding-top:72px}.nav .in{height:72px}.marque{font-size:15px;gap:10px}.marque img{width:50px}.nav .btn{padding:8px 18px}}
+.nav .l{text-decoration:none;font-size:15px}.nav .l:hover{color:var(--or)}.nav .btn{min-height:46px;padding:8px 24px;font-size:15px}.menu{display:contents}.burger{display:none}
+
 </style>
 <header class="nav"><nav class="in" aria-label="Navigation principale">
 <a class="marque" href="#accueil"><img src="img/embleme.png" alt="" width="616" height="580"><span class="g">EXQUISE<br>RESIDENCE</span></a>
-<a class="l" href="#appartements">Appartements</a><a class="l" href="#videos">Vidéos</a><a class="l" href="#prix">Étages et prix</a><a class="l" href="#interieurs">Intérieurs</a><a class="l" href="#paiement">Paiement</a><a class="l" href="#quartier">Quartier</a>
-<a class="btn or" href="#contact">Réserver</a></nav></header>
+<button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+<div class="menu" id="menu"><a class="l" href="#appartements">Appartements</a><a class="l" href="#videos">Vidéos</a><a class="l" href="#prix">Étages et prix</a><a class="l" href="#interieurs">Intérieurs</a><a class="l" href="#paiement">Paiement</a><a class="l" href="#quartier">Quartier</a>
+<a class="btn or" href="#contact">Réserver</a></div></nav></header>
 
 <main>
 <style>
@@ -145,7 +146,7 @@ h2{font-size:clamp(31px,4.3vw,56px);font-weight:600;line-height:1.1;letter-spaci
 .tour{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center}
 .tour>svg{width:100%;height:auto;filter:drop-shadow(0 40px 50px #000a1c)}
 .tour polygon{fill:#f8df7c;fill-opacity:0;stroke:#f8df7c;stroke-width:4;stroke-opacity:0;cursor:pointer;transition:.25s}.tour polygon.ok{fill-opacity:.13}.tour polygon:hover{fill-opacity:.28}.tour polygon.on{fill-opacity:.42;stroke-opacity:1}
-.ets{list-style:none;margin:0;padding:0}
+.niv,.annexe{display:none}.ets{list-style:none;margin:0;padding:0}
 .ets li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;padding:6px 0;border-bottom:1px solid #e9bd5530}
 .num{width:50px;height:50px;border-radius:50%;border:2px solid var(--or);display:grid;place-items:center;font-weight:600;color:var(--or)}
 li.on .num{background:var(--dore);color:var(--nuit)}
@@ -163,8 +164,9 @@ li.on .num{background:var(--dore);color:var(--nuit)}
 <div class="tete"><h2>À quel étage <span class="g">vivrez-vous ?</span></h2><svg class="los" aria-hidden="true"><use href="#los"/></svg><p>Touchez un étage sur la façade ou un appartement dans la liste. Montants en FCFA, hors taxes.</p></div>
 <p class="compte" id="compte" aria-live="polite"></p>
 <div class="tour"><svg id="fac" viewBox="296 46 776 1230" role="img" aria-label="Façade de la résidence, dix étages"><defs><clipPath id="ent"><path d="M307 109 684 59 727 98 833 88 868 127 929 120 931 207 1018 293 1013 1119H1063V1246L884 1270 730 1262 414 1244 307 1240Z"/></clipPath></defs><g clip-path="url(#ent)"><image href="img/residence.jpg" width="1207" height="1303"/></g></svg>
-<ul class="ets" id="ets"></ul></div>
+<div class="niv" id="niv" role="group" aria-label="Choisir un étage"></div><ul class="ets" id="ets"></ul></div>
 <div class="choix"><p id="sel" aria-live="polite"></p><a class="btn or" href="#contact" id="res">Réserver cet appartement</a></div>
+<div class="annexe"><h3>Au rez-de-chaussée et au sous-sol</h3><div class="ls"><div><b>Bureau</b> 67 m²<span>80 400 000</span></div><div><b>Parking</b> l’unité<span>7 500 000</span></div></div></div>
 <p class="nt">Disponibilités et conditions définitives à confirmer auprès du promoteur.</p>
 </div></section>
 
@@ -202,11 +204,11 @@ dialog{border:0;padding:0;width:96vw;max-width:1400px;max-height:94vh;border-rad
 .pay li{display:grid;grid-template-rows:380px auto;text-align:center;font-size:14.5px;line-height:1.4;color:var(--ciel)}
 .pay .h{display:flex;flex-direction:column;justify-content:flex-end;border-bottom:5px solid var(--or)}.pay b{font-weight:800;font-size:23px;padding-bottom:8px}.pay li p{padding-top:14px}
 .pay ol svg{width:100%;height:auto}
-.sol{height:5px;background:var(--dore);width:80%;margin:12px auto 0}.sol+.sol{width:60%;margin-top:8px}
+.pt{display:none}.sol{height:5px;background:var(--dore);width:80%;margin:12px auto 0}.sol+.sol{width:60%;margin-top:8px}
 .nb{margin:44px auto 0;max-width:900px;text-align:center}.nb strong{display:block;font-size:21px;font-weight:600;color:var(--or);margin-bottom:6px}
 @media(max-width:980px){.pay ol{grid-template-columns:minmax(0,1fr);gap:0}.pay li{grid-template-rows:none;grid-template-columns:78px minmax(0,1fr);text-align:left;align-items:center;padding:13px 0 16px;font-size:16px;background:var(--dore) 0 100%/var(--c) 3px no-repeat}.pay ol svg,.sol{display:none}.pay .h{border:0}.pay b,.pay li p{padding:0}}
 </style>
-<section class="pay" id="paiement"><div class="in"><div class="tete"><h2>Votre paiement <span class="g">s’élève avec l’immeuble</span></h2><svg class="los" aria-hidden="true"><use href="#los"/></svg><p>Dix appels de fonds, de la réservation à la remise des clés. Chaque tour montre la part totale réglée à cette étape.</p></div>
+<section class="pay" id="paiement"><div class="in"><div class="tete"><h2>Votre paiement <span class="g">s’élève avec l’immeuble</span></h2><svg class="los" aria-hidden="true"><use href="#los"/></svg><p>Dix appels de fonds, de la réservation à la remise des clés. <span class="gd">Chaque tour</span><span class="pt">Chaque trait doré</span> montre la part totale réglée à cette étape.</p></div>
 <ol id="ech"></ol><div class="sol"></div><div class="sol"></div>
 <p class="nb"><strong>Le chantier est avancé</strong>Au 31 juillet 2026, les travaux avaient atteint le 10e étage. Les appels de fonds des étapes déjà franchies se cumulent à la signature du contrat. Le promoteur vous confirme le montant à prévoir, et les conditions restent négociables.</p></div></section>
 
@@ -225,7 +227,7 @@ dialog{border:0;padding:0;width:96vw;max-width:1400px;max-height:94vh;border-rad
 .qt>p{color:var(--ciel);margin-top:18px}.qt dl{margin:28px 0}.qt dt{color:var(--or);font-weight:600;padding-top:12px;border-top:1px solid #e9bd5540}.qt dd{margin:0 0 12px}
 @media(max-width:980px){.qua{grid-template-columns:minmax(0,1fr)}.carte{min-height:0;aspect-ratio:1}.carte text{font-size:30px}}
 </style>
-<section class="qua" id="quartier"><svg class="carte" viewBox="100 45 780 750" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plan simplifié du quartier : la résidence, la Banque mondiale, Auchan, Casino et le King Fahd Palace">
+<section class="qua" id="quartier"><svg class="carte" viewBox="82 40 820 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plan simplifié du quartier : la résidence, la Banque mondiale, Auchan, Casino et le King Fahd Palace">
 <path d="M0 330 150 335 240 345 300 372 370 390 410 425 430 465 525 490 530 515 570 550 620 600 680 650 730 710 770 760 830 830V900H0Z" fill="#021631"/>
 <g fill="none" stroke="#ffffff2b" stroke-width="9" stroke-linejoin="round"><path d="M0 90 150 160 370 300 520 385 650 470 785 520M0 283 240 300 370 370 470 450 590 500 690 600 820 720M560 0 620 110 660 205M370 300 400 200 560 235 550 400M660 205 860 170 1130 235"/><path d="M850 0 660 205 720 310 790 520 820 700 860 800" stroke="url(#or)" stroke-width="13"/></g>
 <text x="170" y="585" style="fill:#8fb0d6">Océan Atlantique</text>
@@ -248,13 +250,71 @@ footer{border-top:1px solid #e9bd5538;padding-block:30px;font-size:14.5px;color:
 @media(max-width:860px){.con .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.con form{grid-template-columns:minmax(0,1fr)}address{grid-template-columns:1fr;gap:0}address span{margin-top:10px}}
 </style>
 <section class="con" id="contact"><div class="in"><div><img class="lg" src="img/logo.png" alt="Logo Exquise Residence" width="720" height="888" loading="lazy"><h2>Réservez <span class="g">votre appartement</span></h2><p>Dites-nous ce que vous cherchez. Le promoteur vous répond sur les disponibilités et le montant à la réservation.</p>
-<address><span>Promoteur</span><div>SCI-ABK Partners Afrique</div><span>Téléphone</span><a href="tel:+221775340058">+221 77 534 00 58</a><span>E-mail</span><a href="mailto:kakounona@yahoo.fr">kakounona@yahoo.fr</a><span>Adresse</span><div>Route de Ngor Almadies, Zone 9, Dakar</div></address></div>
+<address><span>Promoteur</span><div>REVA Immobilier</div><span>Téléphone</span><a href="tel:+221338212082">+221 33 821 20 82</a><span>Mobile et WhatsApp</span><a href="tel:+221781752323">+221 78 175 23 23</a><span>E-mail</span><a href="mailto:contact@reva.sn">contact@reva.sn</a><span>Adresse</span><div>Route de Ngor Almadies, Zone 9, Dakar</div></address></div>
 <form id="f" novalidate><label>Votre nom<input id="nom" name="nom" autocomplete="name" required></label><label>Votre téléphone<input id="tel" name="tel" type="tel" autocomplete="tel"></label>
-<label>Type<select id="type" name="type"><option value="">Je ne sais pas encore</option><option>F2</option><option>F3</option><option>F4</option><option>Espace bureau</option></select></label><label>Étage<select id="etage" name="etage"><option value="">Sans préférence</option></select></label>
+<label>Type<select id="type" name="type"><option value="">À définir</option><option>F2</option><option>F3</option><option>F4</option><option>Espace bureau</option></select></label><label>Étage<select id="etage" name="etage"><option value="">Indifférent</option></select></label>
 <label class="w">Votre message<textarea id="msg" name="msg" rows="4"></textarea></label>
 <a class="btn or" id="wa" href="#contact" target="_blank" rel="noopener">Envoyer par WhatsApp</a><a class="btn vide" id="ml" href="#contact">Envoyer par e-mail</a><p class="w err" id="err" role="alert"></p></form></div></section>
 </main>
-<footer><div class="in"><span>© 2026 SCI-ABK Partners Afrique</span><span>Images, plans et surfaces indicatifs. Prix hors taxes, grille d’août 2026.</span></div></footer>
+<footer><div class="in"><span>© 2026 REVA Immobilier</span><span>Images, plans et surfaces indicatifs. Prix hors taxes, grille d’août 2026.</span></div></footer>
+<style>
+/* ===== VERSION MOBILE ET TABLETTE ===== */
+@media(max-width:980px){
+html{scroll-padding-top:71px}
+.nav{background:var(--nuit)}.nav .in{height:72px;gap:12px}.marque img{width:52px}.marque{font-size:16px;gap:12px}
+.burger{display:grid;place-content:center;gap:6px;width:48px;height:48px;margin-right:-10px;padding:0;border:0;background:none;cursor:pointer;border-radius:12px}
+.burger i{display:block;width:28px;height:3px;border-radius:3px;background:var(--dore);transition:transform .3s,opacity .2s}
+.ouvert .burger i:nth-child(1){transform:translateY(9px) rotate(45deg)}.ouvert .burger i:nth-child(2){opacity:0}.ouvert .burger i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.menu{display:flex;flex-direction:column;position:fixed;inset:73px 0 0;padding:12px 20px 28px;background:radial-gradient(90% 60% at 80% 100%,#0a4379,transparent),var(--nuit);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility .25s}
+.ouvert .menu{visibility:visible;opacity:1;transform:none}
+.nav .menu .l{display:flex;align-items:center;justify-content:space-between;min-height:62px;flex:none;font-size:21px;font-weight:500;border-bottom:1px solid #e9bd5533}
+.nav .menu .l::after{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--dore)}
+.nav .menu .btn{width:100%;min-height:58px;font-size:18px;margin-top:28px;flex:none}
+body:has(.ouvert){overflow:hidden}
+}
+@media(max-width:860px){
+.in{width:min(620px,100% - 40px)}
+section{padding-block:64px}.tete{gap:16px;margin-bottom:32px}h2{font-size:clamp(28px,8vw,40px)}
+p{text-wrap:balance}.fond{margin-bottom:-1px}.plans{margin-top:-1px}.err:empty{display:none}
+/* Accueil */
+.hero .in{padding-block:22px 100px;gap:20px}.med{width:min(340px,82%)}.hero .t{font-size:16.5px}.dev{margin-top:20px}
+.act{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:26px auto 0;max-width:420px}
+/* Recherche */
+.barre{padding:18px;gap:14px 12px}.barre label,.barre label:nth-of-type(3){padding:0}
+.barre select{margin:5px 0 0;min-height:50px;padding:0 12px;border:1.5px solid #dcc68f;border-radius:14px;background:#fff;font-size:16px}
+.barre .btn{margin:0;min-height:56px;border-radius:99px}
+/* Appartements : photo à gauche, texte à droite */
+.typ{gap:0}.typ article{display:grid;grid-template-columns:clamp(104px,29vw,200px) minmax(0,1fr);column-gap:20px;text-align:left;align-items:center;padding:20px 0;border-bottom:1px solid #e3d3a6}
+.typ article:first-child{padding-top:0}.typ article>svg{grid-row:1/5;width:100%;margin:0}.typ article:hover svg{transform:none}
+.typ h3{font-size:42px;margin:0;-webkit-text-stroke-width:1.4px}.typ .m{margin:2px 0 0;font-size:17px}.typ .d{margin:4px 0 0;font-size:15px;line-height:1.5}.typ .p{margin-top:6px;font-size:clamp(13px,3.7vw,17px);white-space:nowrap}
+.faits{margin-top:40px;padding:0;overflow:hidden;gap:1px;background:#e9bd5555;border:1px solid var(--nuit);border-radius:24px}
+.faits div,.faits div+div{border:0;background:var(--nuit);padding:20px 8px;justify-content:flex-end}.faits dd{font-size:clamp(21px,6.2vw,32px);white-space:nowrap}
+/* Étages : façade, boutons, puis seulement l'étage choisi */
+.compte{margin:0 0 18px}.tour{gap:24px}.tour>svg{width:min(270px,70%)}
+.niv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.niv button{height:50px;border-radius:14px;border:1.5px solid var(--or);background:none;color:var(--or);font-weight:600;font-size:18px;cursor:pointer;padding:0}
+.niv .non{opacity:.3}.niv [aria-pressed=true]{background:var(--dore);color:var(--nuit);opacity:1}
+.tour{grid-template-areas:"f" "n" "l"}.ets li:not(.on){display:none}
+.ets li.on{display:block;border:0;padding:0}.ets .num{display:none}
+.ls{grid-template-columns:minmax(0,1fr);gap:8px}.ls div{grid-column:auto}
+.ls button,.ls div{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;padding:8px 18px;border-radius:14px;font-size:16.5px}.ls span{margin-left:auto}.ls b{margin-right:2px}
+.choix{margin-top:20px;padding:22px 20px;display:grid;gap:18px;text-align:center;border-radius:24px}.choix .btn{width:100%}
+.annexe{display:block;margin-top:30px}.annexe h3{font-size:16.5px;font-weight:600;text-align:center;margin-bottom:12px}
+/* Intérieurs et plans */
+.scene{height:clamp(260px,72vw,440px)}.cmd{justify-content:space-between;margin-top:24px;width:min(420px,100% - 40px);margin-inline:auto}.cmd span{min-width:0}
+.pn{border-radius:24px}.pg{padding:28px 20px;text-align:center}.ong{display:grid;grid-template-columns:.8fr 1.3fr .8fr;gap:6px;margin:22px 0 18px}.ong button{padding:4px;font-size:clamp(12.5px,3.5vw,15px);white-space:nowrap}
+.leg2{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;text-align:left}.leg2 li{font-size:15px;gap:10px}.pg .nt{text-align:center;padding-top:16px}
+/* Paiement, prestations */
+.gd{display:none}.pt{display:inline}.nb{margin-top:32px;padding:22px 20px;border:1.5px solid var(--or);border-radius:24px;font-size:16px}
+.pre ul{gap:30px 16px}.pre li svg{width:84px;height:84px;margin-bottom:10px}.pre h3{font-size:16px;line-height:1.35}.pre li p{font-size:15px}
+/* Quartier, contact */
+.carte{min-height:0;height:auto;aspect-ratio:820/760}.qt{padding:44px 20px 56px;text-align:center}.qt .btn{width:100%}.qt>div,.qt>p,.qt dl,.qt>a{max-width:620px;margin-inline:auto}.qt .nt{text-align:center!important}
+.con .in>div{text-align:center}.con .lg{width:190px;margin:0 auto 26px}
+address{grid-template-columns:minmax(0,1fr);gap:0;border:1px solid #e9bd5555;border-radius:24px;padding:8px 20px}address span{font-size:14.5px;margin-top:12px}address a,address div{min-height:44px;display:grid;place-items:center;overflow-wrap:anywhere}address>:not(:last-child):not(span){border-bottom:1px solid #e9bd5533}
+.con form{border-radius:24px;padding:24px 20px;gap:16px;grid-template-columns:1fr 1fr}.con form label:nth-of-type(-n+2),.con form .btn{grid-column:1/-1}.con form select{padding-inline:12px}
+footer .in{flex-direction:column;text-align:center}
+}
+</style>
 <dialog id="dlg" aria-label="Plan agrandi"><button type="button" class="btn or" id="ferme">Fermer</button><div><img id="grand" alt=""></div></dialog>
 
 <script>
@@ -277,8 +337,15 @@ const VUES=[['salon-vert','Salon aux grands rideaux'],['chambre-tableau','Chambr
 const PLANS=[['2e étage','plan-r2.jpg','L’étage témoin réunit quatre appartements.',[['#7fe0ae','F3 de 136 m²'],['#c07fc0','F3 de 113 m²'],['#ff8080','F2 de 64 m²'],['#ffff80','F2 de 41 m²']]],['Rez-de-chaussée','plan-rdc.png','Accès depuis la rue, hall et espaces communs. Les circulations résidentielles sont séparées des fonctions de service.',[]],['Sous-sol','plan-sous-sol.png','Stationnement et accès résidentiel sécurisé. La résidence compte 17 places au total.',[]]];
 const PRE=[['Entrée privée','Accès sécurisé','M35 72V32l15-7 15 7v40M50 25v47M57 50v5'],['Interphone','Contrôle des accès','M37 26h26v48H37ZM43 34h14M43 39h14M43 44h14M46 54h.1M54 54h.1M46 62h.1M54 62h.1'],['Conciergerie','Gardiennage','M30 66h40M34 66a16 16 0 0 1 32 0M50 50v-6M45 44h10M28 72h44'],['Entretien','Nettoyage permanent','M50 26l4 14 14 4-14 4-4 14-4-14-14-4 14-4ZM68 60l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z'],['Ascenseur','Confort vertical','M32 26h36v48H32ZM50 26v48M41 44v14M37 48l4-4 4 4M59 44v14M55 54l4 4 4-4'],['Vidéosurveillance','Caméras','M28 38l34-8 5 17-34 8ZM67 36l7 4-3 7M40 54v14H28M28 60v16'],['Groupe électrogène','Continuité de service','M54 24 36 54h13l-3 22 18-30H51Z'],['Réserve d’eau','Avec surpresseur','M50 24c10 14 16 21 16 31a16 16 0 0 1-32 0c0-10 6-17 16-31ZM42 56a8 8 0 0 0 8 8']];
 const VIDEOS=[['film-exquise','video-film','Le film complet','3 min 58'],['episode-1','video-episode-1','Épisode 1 : l’adresse','58 s'],['episode-2','video-episode-2','Épisode 2 : les appartements','1 min 09']];
-const TEL='221775340058',MAIL='kakounona@yahoo.fr';
+const TEL='221781752323',MAIL='contact@reva.sn';
 const f=n=>n.toLocaleString('fr-FR').replace(/\s/g,'\u00a0'),ord=n=>n===1?'1er':n+'e';
+
+// Menu burger
+const nav=document.querySelector('.nav'),bg=$('burger');
+function menu(o){nav.classList.toggle('ouvert',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')}
+bg.onclick=()=>menu(!nav.classList.contains('ouvert'));$('menu').onclick=e=>{if(e.target.closest('a'))menu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('ouvert')){menu(false);bg.focus()}});
+matchMedia('(min-width:981px)').onchange=e=>{if(e.matches)menu(false)};
 
 // Médaillons du logo autour des photos
 $('typ').innerHTML=TYPES.map((t,i)=>`<article><svg viewBox="0 0 104 104" role="img" aria-label="${t[5]}"><clipPath id="c${i}"><path d="M14.9 85.5A50 50 0 1 1 89.1 85.5Z"/></clipPath><image href="img/${t[4]}.jpg" x="2" y="2" width="100" height="86" preserveAspectRatio="xMidYMid slice" clip-path="url(#c${i})"/><path d="M14.9 85.5A50 50 0 1 1 89.1 85.5Z" fill="none" stroke="url(#or)" stroke-width="2"/><g fill="url(#orh)"><rect x="19" y="89.5" width="66" height="2.6"/><rect x="26" y="95" width="52" height="2.6"/><rect x="35" y="100.4" width="34" height="2.6"/></g></svg><h3>${t[0]}</h3><p class="m">${t[1]}</p><p class="d">${t[2]}</p><p class="p">À partir de ${t[3]} FCFA HT</p></article>`).join('');
@@ -287,8 +354,11 @@ $('typ').innerHTML=TYPES.map((t,i)=>`<article><svg viewBox="0 0 104 104" role="i
 let choisi=LOTS.findIndex(l=>l[0]===5&&l[1]==='F4'),filtre=()=>true,actif=false;
 const svg=$('fac'),ligne=k=>[[318,189+94.1*k],[522,168+96.2*k],[830,140+99.3*k]];
 for(let e=10;e>=1;e--){const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');p.setAttribute('points',[...ligne(10-e),...ligne(11-e).reverse()].map(c=>c.join()).join(' '));p.dataset.e=e;svg.append(p)}
-svg.onclick=ev=>{const e=+ev.target.dataset?.e;if(e){const i=LOTS.findIndex(l=>l[0]===e&&filtre(l));choisir(i<0?LOTS.findIndex(l=>l[0]===e):i)}};
+svg.onclick=ev=>{const e=+ev.target.dataset?.e;if(e)aller(e)};
 $('ets').innerHTML=Array.from({length:10},(_,k)=>10-k).map(e=>`<li data-e="${e}"><span class="num" aria-label="${ord(e)} étage">${e}</span><div class="ls">${LOTS.map((l,i)=>l[0]!==e?'':`<button type="button" data-i="${i}"><b>${l[1]}</b> ${l[2]} m²<span>${f(l[2]*l[3])}</span></button>`).join('')}</div></li>`).join('')+`<li><span class="num" style="font-size:14px">RDC</span><div class="ls"><div><b>Bureau</b> 67 m²<span>80 400 000</span></div><div><b>Parking</b> l’unité<span>7 500 000</span></div></div></li>`;
+$('niv').innerHTML=Array.from({length:10},(_,k)=>`<button type="button" data-e="${k+1}" aria-label="${ord(k+1)} étage">${k+1}</button>`).join('');
+const aller=e=>{const i=LOTS.findIndex(l=>l[0]===e&&filtre(l));choisir(i<0?LOTS.findIndex(l=>l[0]===e):i)};
+$('niv').onclick=ev=>{const b=ev.target.closest('button');if(b)aller(+b.dataset.e)};
 $('ets').onclick=ev=>{const b=ev.target.closest('[data-i]');if(b)choisir(+b.dataset.i)};
 function choisir(i){choisi=i;peindre()}
 function peindre(){
@@ -296,6 +366,7 @@ function peindre(){
   $('ets').querySelectorAll('[data-i]').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.i===choisi);b.classList.toggle('non',!filtre(LOTS[b.dataset.i]))});
   $('ets').querySelectorAll('[data-e]').forEach(x=>x.classList.toggle('on',+x.dataset.e===l[0]));
   svg.querySelectorAll('polygon').forEach(p=>{const e=+p.dataset.e;p.classList.toggle('on',e===l[0]);p.classList.toggle('ok',actif&&LOTS.some(x=>x[0]===e&&filtre(x)))});
+  $('niv').querySelectorAll('button').forEach(b=>{const e=+b.dataset.e;b.setAttribute('aria-pressed',e===l[0]);b.classList.toggle('non',!LOTS.some(x=>x[0]===e&&filtre(x)))});
   $('sel').innerHTML=`<strong>${l[1]} de ${l[2]} m² au ${ord(l[0])} étage</strong>${f(l[2]*l[3])} FCFA HT, soit ${f(l[3])} FCFA le m²`;
   $('compte').innerHTML=!actif?'':(n?`${n} appartement${n>1?'s':''} sur 30 correspond${n>1?'ent':''} à votre recherche.`:'Aucun appartement ne correspond. Élargissez le budget ou l’étage.')+' <button type="button" id="raz">Tout afficher</button>';
 }
