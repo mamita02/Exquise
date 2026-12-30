@@ -46,11 +46,11 @@ h2{font-size:clamp(31px,4.3vw,56px);font-weight:600;line-height:1.1;letter-spaci
 .nav .in{height:84px;display:flex;align-items:center;gap:30px}
 .marque{margin-right:auto;display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:800;font-size:18px;line-height:1.12;letter-spacing:.02em}.marque img{width:62px}
 .nav .l{text-decoration:none;font-size:15px}.nav .l:hover{color:var(--or)}.nav .btn{min-height:46px;padding:8px 24px;font-size:15px}
-@media(max-width:980px){.nav .l{display:none}}@media(max-width:480px){.nav .in{height:72px}.marque{font-size:15px;gap:10px}.marque img{width:50px}.nav .btn{padding:8px 18px}}
+@media(max-width:980px){.nav .l{display:none}}@media(max-width:480px){html{scroll-padding-top:72px}.nav .in{height:72px}.marque{font-size:15px;gap:10px}.marque img{width:50px}.nav .btn{padding:8px 18px}}
 </style>
 <header class="nav"><nav class="in" aria-label="Navigation principale">
 <a class="marque" href="#accueil"><img src="img/embleme.png" alt="" width="616" height="580"><span class="g">EXQUISE<br>RESIDENCE</span></a>
-<a class="l" href="#appartements">Appartements</a><a class="l" href="#prix">Étages et prix</a><a class="l" href="#interieurs">Intérieurs</a><a class="l" href="#paiement">Paiement</a><a class="l" href="#quartier">Quartier</a>
+<a class="l" href="#appartements">Appartements</a><a class="l" href="#videos">Vidéos</a><a class="l" href="#prix">Étages et prix</a><a class="l" href="#interieurs">Intérieurs</a><a class="l" href="#paiement">Paiement</a><a class="l" href="#quartier">Quartier</a>
 <a class="btn or" href="#contact">Réserver</a></nav></header>
 
 <main>
@@ -114,6 +114,31 @@ h2{font-size:clamp(31px,4.3vw,56px);font-weight:600;line-height:1.1;letter-spaci
 <div class="typ" id="typ"></div>
 <dl class="faits"><div><dt>appartements sur dix étages</dt><dd class="g">30</dd></div><div><dt>avec sous-sol</dt><dd class="g">R+10</dd></div><div><dt>de surface</dt><dd class="g">41 à 180 m²</dd></div><div><dt>places de parking</dt><dd class="g">17</dd></div></dl>
 </div></section>
+
+<style>
+.film{overflow:clip;padding-block:clamp(60px,5.5vw,84px) clamp(76px,8vw,116px);background:var(--nuit);isolation:isolate}
+.film .bg{position:absolute;inset:-60px;z-index:-2;background:center/cover;filter:blur(34px) saturate(1.1);transition:background-image .6s}
+.film::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#031a38f5,#031a38c4 45%,#031a38f8)}
+.film .tete{gap:14px;margin-bottom:38px}.cine{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);gap:clamp(18px,2.4vw,34px)}
+.ecran{position:relative;aspect-ratio:16/9;align-self:center;border-radius:28px;padding:3px;background:var(--dore);box-shadow:0 50px 90px -40px #000c22}
+.ecran video{width:100%;height:100%;border-radius:25px;background:#000;object-fit:cover;display:block}
+.lire{position:absolute;inset:3px;border:0;border-radius:25px;cursor:pointer;background:linear-gradient(#031a3822 40%,#031a38d9);color:#fff;display:grid;place-items:center;text-align:left}
+.lire svg{width:clamp(92px,13vw,168px);transition:transform .35s;filter:drop-shadow(0 12px 26px #000c2299)}.lire:hover svg{transform:scale(1.07)}
+.lire span{position:absolute;left:clamp(18px,3vw,38px);right:20px;bottom:clamp(14px,2.4vw,30px);font-size:clamp(17px,2vw,27px);font-weight:600;line-height:1.3}
+.ecran.joue .lire{display:none}
+.liste{display:grid;gap:14px;align-content:center}
+.liste button{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;text-align:left;padding:10px;border:1.5px solid #e9bd5540;border-radius:22px;background:#031a3899;cursor:pointer;line-height:1.35;transition:.25s}
+.liste button:hover{border-color:var(--or)}.liste [aria-pressed=true]{background:var(--dore);color:var(--nuit);border-color:transparent}
+.liste img{width:132px;aspect-ratio:16/10;object-fit:cover;border-radius:14px}
+.liste b{display:block;font-weight:600;font-size:17px}.liste small{font-size:14.5px;color:var(--ciel)}.liste [aria-pressed=true] small{color:inherit}
+@media(max-width:980px){.cine{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.ecran{border-radius:20px}.ecran video,.lire{border-radius:17px}.liste button{grid-template-columns:104px minmax(0,1fr);gap:12px}.liste img{width:104px}}
+</style>
+<section class="film" id="videos"><div class="bg" id="v-bg"></div><div class="in">
+<div class="tete"><h2>Entrez sur le chantier, <span class="g">en vidéo</span></h2><svg class="los" aria-hidden="true"><use href="#los"/></svg><p>Le quartier, l’immeuble et les appartements, présentés sur place par REVA Immobilier.</p></div>
+<div class="cine"><div class="ecran" id="ecran"><video id="video" playsinline preload="none"></video>
+<button class="lire" id="lire" type="button"><svg viewBox="0 0 104 104" aria-hidden="true"><path d="M14.9 85.5A50 50 0 1 1 89.1 85.5Z" fill="#031a38b8" stroke="url(#or)" stroke-width="3"/><path d="M42 30 70 48 42 66Z" fill="url(#or)" stroke="url(#or)" stroke-width="4" stroke-linejoin="round"/><g fill="url(#orh)"><rect x="19" y="90" width="66" height="2.6"/><rect x="26" y="95.4" width="52" height="2.6"/><rect x="35" y="100.8" width="34" height="2.6"/></g></svg><span id="v-t"></span></button></div>
+<div class="liste" id="liste" role="group" aria-label="Choisir une vidéo"></div></div></div></section>
 
 <style>
 .prix{background:radial-gradient(50% 60% at 20% 50%,#0a3f72,transparent),var(--nuit)}
@@ -251,6 +276,7 @@ const APPELS=[[15,'Signature du contrat de réservation'],[10,'Ouverture de chan
 const VUES=[['salon-vert','Salon aux grands rideaux'],['chambre-tableau','Chambre aux tons sombres'],['salon-f4','Salon et éclairage intégré'],['chambre-f2','Chambre et coin lecture'],['salon-f2','Séjour avec coin repas'],['chambre-f4','Chambre avec téléviseur'],['chambre-rangement','Chambre et rangements bois']];
 const PLANS=[['2e étage','plan-r2.jpg','L’étage témoin réunit quatre appartements.',[['#7fe0ae','F3 de 136 m²'],['#c07fc0','F3 de 113 m²'],['#ff8080','F2 de 64 m²'],['#ffff80','F2 de 41 m²']]],['Rez-de-chaussée','plan-rdc.png','Accès depuis la rue, hall et espaces communs. Les circulations résidentielles sont séparées des fonctions de service.',[]],['Sous-sol','plan-sous-sol.png','Stationnement et accès résidentiel sécurisé. La résidence compte 17 places au total.',[]]];
 const PRE=[['Entrée privée','Accès sécurisé','M35 72V32l15-7 15 7v40M50 25v47M57 50v5'],['Interphone','Contrôle des accès','M37 26h26v48H37ZM43 34h14M43 39h14M43 44h14M46 54h.1M54 54h.1M46 62h.1M54 62h.1'],['Conciergerie','Gardiennage','M30 66h40M34 66a16 16 0 0 1 32 0M50 50v-6M45 44h10M28 72h44'],['Entretien','Nettoyage permanent','M50 26l4 14 14 4-14 4-4 14-4-14-14-4 14-4ZM68 60l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z'],['Ascenseur','Confort vertical','M32 26h36v48H32ZM50 26v48M41 44v14M37 48l4-4 4 4M59 44v14M55 54l4 4 4-4'],['Vidéosurveillance','Caméras','M28 38l34-8 5 17-34 8ZM67 36l7 4-3 7M40 54v14H28M28 60v16'],['Groupe électrogène','Continuité de service','M54 24 36 54h13l-3 22 18-30H51Z'],['Réserve d’eau','Avec surpresseur','M50 24c10 14 16 21 16 31a16 16 0 0 1-32 0c0-10 6-17 16-31ZM42 56a8 8 0 0 0 8 8']];
+const VIDEOS=[['film-exquise','video-film','Le film complet','3 min 58'],['episode-1','video-episode-1','Épisode 1 : l’adresse','58 s'],['episode-2','video-episode-2','Épisode 2 : les appartements','1 min 09']];
 const TEL='221775340058',MAIL='kakounona@yahoo.fr';
 const f=n=>n.toLocaleString('fr-FR').replace(/\s/g,'\u00a0'),ord=n=>n===1?'1er':n+'e';
 
@@ -289,6 +315,18 @@ $('prec').onclick=()=>tourner(-1);$('suiv').onclick=()=>tourner(1);
 sc.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();tourner(d)}};
 let x0=null;sc.onpointerdown=e=>{x0=e.clientX};addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40)tourner(e.clientX<x0?1:-1);x0=null});addEventListener('pointercancel',()=>x0=null);
 tourner(0);
+
+// Vidéos : rien ne se charge avant le clic
+const vd=$('video');
+$('liste').innerHTML=VIDEOS.map((x,i)=>`<button type="button" data-i="${i}"><img src="img/${x[1]}.jpg" alt="" width="1280" height="720" loading="lazy"><span><b>${x[2]}</b><small>${x[3]}</small></span></button>`).join('');
+function charger(i,jouer){const x=VIDEOS[i];vd.pause();vd.controls=false;$('ecran').classList.remove('joue');vd.poster=`img/${x[1]}.jpg`;vd.src=`videos/${x[0]}.mp4`;$('v-t').textContent=x[2];$('lire').setAttribute('aria-label','Lire la vidéo : '+x[2]);$('v-bg').style.backgroundImage=`url(img/${x[1]}.jpg)`;
+  $('liste').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));if(jouer)lire()}
+function lire(){$('ecran').classList.add('joue');vd.controls=true;vd.focus({preventScroll:true});vd.play().catch(()=>{})}
+$('lire').onclick=lire;$('liste').onclick=e=>{const b=e.target.closest('button');if(b)charger(+b.dataset.i,true)};
+vd.onended=()=>charger(VIDEOS.findIndex(x=>vd.src.includes(x[0])));
+charger(0);
+// Hors de l'écran, la vidéo se met en pause : plus de son quand on défile
+new IntersectionObserver(([e])=>{if(e.intersectionRatio<.25&&!vd.paused&&!document.fullscreenElement)vd.pause()},{threshold:[0,.25]}).observe($('ecran'));
 
 // Plans
 $('ong').innerHTML=PLANS.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
