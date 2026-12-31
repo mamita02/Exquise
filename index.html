@@ -221,21 +221,22 @@ dialog{border:0;padding:0;width:96vw;max-width:1400px;max-height:94vh;border-rad
 <section class="clair pre" id="prestations"><div class="in"><div class="tete"><h2>Le confort, jusque dans les détails</h2><svg class="los" aria-hidden="true"><use href="#los"/></svg><p>Un syndic assure la gestion des parties communes.</p></div><ul id="pre"></ul></div></section>
 
 <style>
-.qua{padding:0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--bleu)}
-.carte{width:100%;height:100%;min-height:380px;background:#0a3a6b}.carte text{font:500 25px Poppins,sans-serif;fill:#fff}
-.qt{padding:clamp(48px,6vw,96px) max(20px,calc((100vw - 1280px)/2)) clamp(48px,6vw,96px) clamp(20px,5vw,72px);background:linear-gradient(160deg,var(--bleu),var(--nuit))}
-.qt>p{color:var(--ciel);margin-top:18px}.qt dl{margin:28px 0}.qt dt{color:var(--or);font-weight:600;padding-top:12px;border-top:1px solid #e9bd5540}.qt dd{margin:0 0 12px}
+.qua{padding:0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:#fff;color:var(--encre)}
+.carte{width:100%;height:100%;min-height:380px;background:#f3e8cf}.carte text{font:600 25px Poppins,sans-serif;fill:var(--encre)}
+.qt{padding:clamp(48px,6vw,96px) max(20px,calc((100vw - 1280px)/2)) clamp(48px,6vw,96px) clamp(20px,5vw,72px);background:#fff}
+.qt .g{background:none;color:#a06c10}.qt>p{color:var(--gris);margin-top:18px}.qt dl{margin:28px 0}.qt dt{color:var(--orf);font-weight:600;padding-top:12px;border-top:1px solid #e3d3a6}.qt dd{margin:0 0 12px}
 @media(max-width:980px){.qua{grid-template-columns:minmax(0,1fr)}.carte{min-height:0;aspect-ratio:1}.carte text{font-size:30px}}
 </style>
 <section class="qua" id="quartier"><svg class="carte" viewBox="82 40 820 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plan simplifié du quartier : la résidence, la Banque mondiale, Auchan, Casino et le King Fahd Palace">
-<path d="M0 330 150 335 240 345 300 372 370 390 410 425 430 465 525 490 530 515 570 550 620 600 680 650 730 710 770 760 830 830V900H0Z" fill="#021631"/>
-<g fill="none" stroke="#ffffff2b" stroke-width="9" stroke-linejoin="round"><path d="M0 90 150 160 370 300 520 385 650 470 785 520M0 283 240 300 370 370 470 450 590 500 690 600 820 720M560 0 620 110 660 205M370 300 400 200 560 235 550 400M660 205 860 170 1130 235"/><path d="M850 0 660 205 720 310 790 520 820 700 860 800" stroke="url(#or)" stroke-width="13"/></g>
-<text x="170" y="585" style="fill:#8fb0d6">Océan Atlantique</text>
-<g fill="#f8df7c"><circle cx="124" cy="130" r="9"/><circle cx="697" cy="290" r="9"/><circle cx="640" cy="372" r="9"/><circle cx="600" cy="432" r="9"/></g>
+<defs><linearGradient id="mer" x1=".8" y1="0" x2=".2" y2="1"><stop stop-color="#27a9cf"/><stop offset=".5" stop-color="#0e86b8"/><stop offset="1" stop-color="#0a6a9f"/></linearGradient><clipPath id="eau"><path d="M0 330 150 335 240 345 300 372 370 390 410 425 430 465 525 490 530 515 570 550 620 600 680 650 730 710 770 760 830 830V900H0Z"/></clipPath></defs>
+<path d="M0 330 150 335 240 345 300 372 370 390 410 425 430 465 525 490 530 515 570 550 620 600 680 650 730 710 770 760 830 830V900H0Z" fill="url(#mer)"/><g clip-path="url(#eau)" fill="none" stroke-linejoin="round"><path d="M0 330 150 335 240 345 300 372 370 390 410 425 430 465 525 490 530 515 570 550 620 600 680 650 730 710 770 760 830 830" stroke="#5fd0de" stroke-opacity=".45" stroke-width="80"/><path d="M0 330 150 335 240 345 300 372 370 390 410 425 430 465 525 490 530 515 570 550 620 600 680 650 730 710 770 760 830 830" stroke="#a5ebea" stroke-opacity=".6" stroke-width="34"/><g stroke="#fff" stroke-opacity=".5" stroke-width="3.5" stroke-linecap="round"><path d="M150 455q11-10 22 0t22 0 22 0M330 520q11-10 22 0t22 0 22 0M130 665q11-10 22 0t22 0 22 0M400 640q11-10 22 0t22 0 22 0M285 730q11-10 22 0t22 0 22 0M540 715q11-10 22 0t22 0 22 0"/></g></g><path d="M0 330 150 335 240 345 300 372 370 390 410 425 430 465 525 490 530 515 570 550 620 600 680 650 730 710 770 760 830 830" fill="none" stroke="#fffaf0" stroke-width="9" stroke-linejoin="round"/>
+<g fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round"><path d="M0 90 150 160 370 300 520 385 650 470 785 520M0 283 240 300 370 370 470 450 590 500 690 600 820 720M560 0 620 110 660 205M370 300 400 200 560 235 550 400M660 205 860 170 1130 235"/><path d="M850 0 660 205 720 310 790 520 820 700 860 800" stroke="url(#or)" stroke-width="13"/></g>
+<text x="170" y="585" style="fill:#fff">Océan Atlantique</text>
+<g fill="#a06c10" stroke="#fff" stroke-width="3"><circle cx="124" cy="130" r="9"/><circle cx="697" cy="290" r="9"/><circle cx="640" cy="372" r="9"/><circle cx="600" cy="432" r="9"/></g>
 <text x="146" y="126">King Fahd Palace</text><text x="678" y="284" text-anchor="end">Casino</text><text x="620" y="368" text-anchor="end">Banque mondiale</text><text x="580" y="442" text-anchor="end">Auchan</text>
 <circle cx="800" cy="376" r="62" fill="#031a38" stroke="url(#or)" stroke-width="4"/><image href="img/embleme.png" x="751" y="330" width="98" height="92"/>
 </svg>
-<div class="qt"><h2>Au cœur <span class="g">des Almadies</span></h2><p>Route de Ngor Almadies, Zone 9, à Dakar. En face du nouveau siège de la Banque mondiale.</p><dl><dt>Commerces</dt><dd>Auchan, Casino, Chez Katia, Graine d’Or</dd><dt>Restaurants</dt><dd>Alkimia, La Pointe des Almadies</dd><dt>Hôtels</dt><dd>King Fahd Palace, Yaas Hotel, Fleur de Lys</dd><dt>Services</dt><dd>Banque mondiale, ambassades, ONG et sports</dd></dl><a class="btn vide" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Groupe+de+la+Banque+Mondiale+Almadies+Dakar">Voir sur Google Maps</a><p class="nt" style="text-align:left">Carte simplifiée, positions indicatives.</p></div></section>
+<div class="qt"><h2>Au cœur <span class="g">des Almadies</span></h2><p>Route de Ngor Almadies, Zone 9, à Dakar. En face du nouveau siège de la Banque mondiale.</p><dl><dt>Commerces</dt><dd>Auchan, Casino, Chez Katia, Graine d’Or</dd><dt>Restaurants</dt><dd>Alkimia, La Pointe des Almadies</dd><dt>Hôtels</dt><dd>King Fahd Palace, Yaas Hotel, Fleur de Lys</dd><dt>Services</dt><dd>Banque mondiale, ambassades, ONG et sports</dd></dl><a class="btn vide" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Groupe+de+la+Banque+Mondiale+Almadies+Dakar">Voir sur Google Maps</a><p class="nt" style="text-align:left;color:var(--gris)">Carte simplifiée, positions indicatives.</p></div></section>
 
 <style>
 .con .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,90px);align-items:center}
@@ -245,16 +246,18 @@ address{font-style:normal;display:grid;grid-template-columns:auto 1fr;gap:10px 2
 .con form{background:var(--ivoire);color:var(--encre);border-radius:34px;padding:clamp(24px,3.4vw,46px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .con label{display:grid;gap:6px;font-weight:500;font-size:15px}.w{grid-column:1/-1}
 .con input,.con form select,.con textarea{width:100%;min-height:54px;padding:12px 16px;border:1.5px solid #cdb785;border-radius:14px;background:#fff;font-size:16px}
-.err{color:#a3231a;font-weight:500;min-height:1.6em}
+.err{color:#a3231a;font-weight:500}.err:empty{display:none}.err.ok{color:#14613c;background:#e2f3e6;border-radius:14px;padding:14px 18px}.note-f{font-size:14px;color:var(--gris)}.piege{position:absolute;left:-9999px;width:1px!important;height:1px;min-height:0!important}.con form [aria-invalid=true]{border-color:#a3231a}.btn:disabled{opacity:.65;cursor:progress}
 footer{border-top:1px solid #e9bd5538;padding-block:30px;font-size:14.5px;color:var(--ciel);background:var(--nuit)}footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
 @media(max-width:860px){.con .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.con form{grid-template-columns:minmax(0,1fr)}address{grid-template-columns:1fr;gap:0}address span{margin-top:10px}}
 </style>
 <section class="con" id="contact"><div class="in"><div><img class="lg" src="img/logo.png" alt="Logo Exquise Residence" width="720" height="888" loading="lazy"><h2>Réservez <span class="g">votre appartement</span></h2><p>Dites-nous ce que vous cherchez. Le promoteur vous répond sur les disponibilités et le montant à la réservation.</p>
 <address><span>Promoteur</span><div>REVA Immobilier</div><span>Téléphone</span><a href="tel:+221338212082">+221 33 821 20 82</a><span>Mobile et WhatsApp</span><a href="tel:+221781752323">+221 78 175 23 23</a><span>E-mail</span><a href="mailto:contact@reva.sn">contact@reva.sn</a><span>Adresse</span><div>Route de Ngor Almadies, Zone 9, Dakar</div></address></div>
-<form id="f" novalidate><label>Votre nom<input id="nom" name="nom" autocomplete="name" required></label><label>Votre téléphone<input id="tel" name="tel" type="tel" autocomplete="tel"></label>
+<form id="f" novalidate><label>Votre nom<input id="nom" name="nom" autocomplete="name" maxlength="120" required></label><label>Votre téléphone (facultatif)<input id="tel" name="tel" type="tel" autocomplete="tel" maxlength="40" placeholder="+221 …"></label>
+<label class="w">Votre e-mail<input id="email" name="email" type="email" autocomplete="email" maxlength="160" placeholder="vous@exemple.com" required></label>
 <label>Type<select id="type" name="type"><option value="">À définir</option><option>F2</option><option>F3</option><option>F4</option><option>Espace bureau</option></select></label><label>Étage<select id="etage" name="etage"><option value="">Indifférent</option></select></label>
-<label class="w">Votre message<textarea id="msg" name="msg" rows="4"></textarea></label>
-<a class="btn or" id="wa" href="#contact" target="_blank" rel="noopener">Envoyer par WhatsApp</a><a class="btn vide" id="ml" href="#contact">Envoyer par e-mail</a><p class="w err" id="err" role="alert"></p></form></div></section>
+<label class="w">Votre message<textarea id="msg" name="msg" rows="4" maxlength="2500"></textarea></label>
+<input id="site-web" name="site_web" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn or" id="envoi" type="submit">Envoyer ma demande</button><a class="btn vide" target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?phone=221781752323&amp;text&amp;type=phone_number&amp;app_absent=0">Contacter sur WhatsApp</a><p class="w err" id="err" role="alert"></p><p class="w note-f">Vos coordonnées servent uniquement à répondre à votre demande.</p></form></div></section>
 </main>
 <footer><div class="in"><span>© 2026 REVA Immobilier</span><span>Images, plans et surfaces indicatifs. Prix hors taxes, grille d’août 2026.</span></div></footer>
 <style>
@@ -337,7 +340,8 @@ const VUES=[['salon-vert','Salon aux grands rideaux'],['chambre-tableau','Chambr
 const PLANS=[['2e étage','plan-r2.jpg','L’étage témoin réunit quatre appartements.',[['#7fe0ae','F3 de 136 m²'],['#c07fc0','F3 de 113 m²'],['#ff8080','F2 de 64 m²'],['#ffff80','F2 de 41 m²']]],['Rez-de-chaussée','plan-rdc.png','Accès depuis la rue, hall et espaces communs. Les circulations résidentielles sont séparées des fonctions de service.',[]],['Sous-sol','plan-sous-sol.png','Stationnement et accès résidentiel sécurisé. La résidence compte 17 places au total.',[]]];
 const PRE=[['Entrée privée','Accès sécurisé','M35 72V32l15-7 15 7v40M50 25v47M57 50v5'],['Interphone','Contrôle des accès','M37 26h26v48H37ZM43 34h14M43 39h14M43 44h14M46 54h.1M54 54h.1M46 62h.1M54 62h.1'],['Conciergerie','Gardiennage','M30 66h40M34 66a16 16 0 0 1 32 0M50 50v-6M45 44h10M28 72h44'],['Entretien','Nettoyage permanent','M50 26l4 14 14 4-14 4-4 14-4-14-14-4 14-4ZM68 60l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z'],['Ascenseur','Confort vertical','M32 26h36v48H32ZM50 26v48M41 44v14M37 48l4-4 4 4M59 44v14M55 54l4 4 4-4'],['Vidéosurveillance','Caméras','M28 38l34-8 5 17-34 8ZM67 36l7 4-3 7M40 54v14H28M28 60v16'],['Groupe électrogène','Continuité de service','M54 24 36 54h13l-3 22 18-30H51Z'],['Réserve d’eau','Avec surpresseur','M50 24c10 14 16 21 16 31a16 16 0 0 1-32 0c0-10 6-17 16-31ZM42 56a8 8 0 0 0 8 8']];
 const VIDEOS=[['film-exquise','video-film','Le film complet','3 min 58'],['episode-1','video-episode-1','Épisode 1 : l’adresse','58 s'],['episode-2','video-episode-2','Épisode 2 : les appartements','1 min 09']];
-const TEL='221781752323',MAIL='contact@reva.sn';
+// Base REVA : la clé « publishable » est publique, elle permet seulement d'envoyer une demande
+const BASE='https://sgotsvswcbpcrqmcyhtm.supabase.co',CLE='sb_publishable_UYIrFU5F2GSEPo-abKqPTg_gOC-wCjI';
 const f=n=>n.toLocaleString('fr-FR').replace(/\s/g,'\u00a0'),ord=n=>n===1?'1er':n+'e';
 
 // Menu burger
@@ -412,15 +416,28 @@ $('pre').innerHTML=PRE.map(p=>`<li><svg viewBox="0 0 100 100" aria-hidden="true"
 // Le médaillon suit légèrement la souris
 if(!calme&&matchMedia('(hover:hover)').matches){const m=$('med').firstElementChild;m.style.transition='transform .4s ease-out';$('accueil').onpointermove=e=>{m.style.transform=`rotateY(${(e.clientX/innerWidth-.5)*9}deg) rotateX(${(.5-e.clientY/innerHeight)*6}deg)`};$('accueil').onpointerleave=()=>m.style.transform=''}
 
-// Demande : ouvre WhatsApp ou l'e-mail avec le message prêt, sans serveur
+// Demande : enregistrée dans la table « demandes » de REVA, qui envoie l'e-mail à l'agence
 $('etage').insertAdjacentHTML('beforeend',Array.from({length:10},(_,i)=>`<option>${ord(i+1)} étage</option>`).join(''));
-$('res').onclick=()=>{const l=LOTS[choisi];$('type').value=l[1];$('etage').value=ord(l[0])+' étage';$('msg').value=`Je souhaite réserver le ${l[1]} de ${l[2]} m² au ${ord(l[0])} étage.`;liens()};
+$('res').onclick=()=>{const l=LOTS[choisi];$('type').value=l[1];$('etage').value=ord(l[0])+' étage';$('msg').value=`Je souhaite réserver le ${l[1]} de ${l[2]} m² au ${ord(l[0])} étage.`};
 const val=i=>$(i).value.trim();
-function liens(){const t=['Bonjour, je suis intéressé(e) par A2K Exquise Résidence.','Nom : '+val('nom'),val('tel')&&'Téléphone : '+val('tel'),val('type')&&'Type : '+val('type'),val('etage')&&'Étage : '+val('etage'),val('msg')].filter(Boolean).join('\n');
-  $('wa').href=`https://wa.me/${TEL}?text=${encodeURIComponent(t)}`;$('ml').href=`mailto:${MAIL}?subject=${encodeURIComponent('Demande A2K Exquise Résidence')}&body=${encodeURIComponent(t.replace(/\n/g,'\r\n'))}`}
-$('f').oninput=()=>{liens();if(val('nom'))$('err').textContent=''};$('f').onsubmit=e=>e.preventDefault();
-for(const i of ['wa','ml'])$(i).addEventListener('click',e=>{liens();if(!val('nom')){e.preventDefault();$('err').textContent='Indiquez votre nom pour envoyer la demande.';$('nom').focus()}});
-liens();
+const info=(t,ok)=>{$('err').textContent=t;$('err').classList.toggle('ok',!!ok)};
+$('f').oninput=e=>{e.target.removeAttribute('aria-invalid');if(!$('envoi').disabled)info('')};
+$('f').onsubmit=async e=>{
+  e.preventDefault();if($('envoi').disabled)return;
+  const faux=val('nom').length<2?['nom','Indiquez votre nom.']:!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))?['email','Indiquez une adresse e-mail valide, par exemple vous@exemple.com.']:null;
+  if(faux){$(faux[0]).setAttribute('aria-invalid','true');$(faux[0]).focus();return info(faux[1])}
+  if($('site-web').value)return;
+  const choix=[val('type'),val('etage')].filter(Boolean).join(', ');
+  $('envoi').disabled=true;$('envoi').textContent='Envoi en cours…';info('');
+  try{
+    const rep=await fetch(BASE+'/rest/v1/demandes',{method:'POST',headers:{apikey:CLE,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({
+      nom:val('nom'),telephone:val('tel')||null,email:val('email'),message:val('msg')||null,sujets:['Exquise Résidence : demande de réservation'],
+      bien_ref:'EXQUISE',bien_titre:'A2K Exquise Résidence'+(choix?' : '+choix:''),bien_url:location.href.split(/[?#]/)[0].slice(0,500)})});
+    if(!rep.ok)throw new Error('HTTP '+rep.status);
+    $('f').reset();info('Merci, votre demande est envoyée. Un conseiller REVA vous répondra par e-mail ou par téléphone.',true);
+  }catch(x){console.error('Demande non envoyée :',x);info('La demande n’est pas partie. Réessayez, ou écrivez-nous sur WhatsApp ou à contact@reva.sn.')}
+  $('envoi').disabled=false;$('envoi').textContent='Envoyer ma demande';
+};
 }
 </script>
 </body>
